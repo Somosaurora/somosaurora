@@ -23,7 +23,7 @@ api/purge.js          GET:  limpieza automática de 30 días (la llama Vercel Cr
 api/blocked.js        GET:  destino (403) de los clientes automatizados bloqueados
 robots.txt            Rastreadores de IA no autorizados
 scripts/csp.mjs       Recalcula la CSP de vercel.json (hashes de los scripts en línea)
-vercel.json           Cabeceras de seguridad, redirecciones y los crons diarios (limpieza e informe)
+vercel.json           Cabeceras de seguridad, redirecciones y los crons diarios (limpieza, informe y visita a la base de JUMP)
 supabase/migrations/  Esquema SQL (tablas, RLS, bucket)
 docs/loanix/          Contrato del proyecto
 ```
@@ -101,7 +101,7 @@ Detalle y límites en `docs/loanix/SECURITY.md`. Lo esencial:
 - `service_role` solo en variables de entorno de Vercel. Nunca en el navegador ni en el repo.
 - RLS activo: `anon` no puede leer `submissions`; sí puede leer el top publicado.
 - Signup de Auth deshabilitado → solo los admins creados a mano pueden entrar.
-- `/api/purge` y `/api/informe-auto` exigen `Authorization: Bearer CRON_SECRET` (Vercel lo envía solo); sin secreto configurado no hacen nada.
+- `/api/purge`, `/api/informe-auto` y `/api/jump-activa` exigen `Authorization: Bearer CRON_SECRET` (Vercel lo envía solo); sin secreto configurado no hacen nada.
 - `/api/informe-admin` solo responde a un admin con sesión (se verifica con `is_admin()` en cada llamada) y desde el mismo sitio. Los porcentajes los cuenta siempre el servidor, nunca vienen del navegador.
 - **Si editas un `<script>` en línea** de cualquier página (`index.html`, `admin/index.html`, `terminos.html`, `politica-datos.html`, `informe-demo.html`), corre `node scripts/csp.mjs` antes de subir. La CSP solo deja correr los scripts cuyo hash conoce; si se olvida, la página pierde su JavaScript.
 - **Si cambias el texto de la Política de datos**, cambia también `CONSENT_VERSION` en `api/submit.js` (debe ser la fecha de "Última actualización").

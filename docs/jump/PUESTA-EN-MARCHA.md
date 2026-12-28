@@ -128,13 +128,15 @@ El plan gratis de Supabase da **1 GB** de archivos por proyecto. Lo que ocupa es
 
 **Ajustes → Espacio del material** muestra cuánto material llevas subido contra el gigabyte gratis y avisa al pasar del 70 % y del 90 %. No cuenta las fotos del muro; el uso total lo ves en el panel de Supabase (**Usage**).
 
+**Pausa por falta de uso.** Supabase pausa los proyectos gratis que pasan una semana con poca actividad. Para evitarlo, la web consulta la base una vez al día (`/api/jump-activa`, tarea automática de Vercel; usa el mismo `CRON_SECRET` de la limpieza). Ayuda, pero no es una garantía: la forma segura es el plan de pago. Si llega a pausarse, entra al proyecto en Supabase y pulsa **Resume project**; tarda unos minutos.
+
 ---
 
 ## Si algo no funciona
 
 | Qué ves | Qué revisar |
 |---|---|
-| La pantalla de entrada dice que no se puede conectar | Faltan las variables `JUMP_*` en Vercel, o no hiciste el Redeploy (paso 4). |
+| La pantalla de entrada dice que no se puede conectar | Faltan las variables `JUMP_*` en Vercel, o no hiciste el Redeploy (paso 4). Si antes funcionaba, mira en Supabase si el proyecto está en pausa (paso 10). |
 | La entrada carga pero «Entrar» no hace nada y la consola del navegador habla de «Content Security Policy» | Falta cambiar `JUMP_SUPABASE_HOST` en `scripts/csp.mjs` y regenerar `vercel.json` (paso 4.2). |
 | «Correo o clave incorrecta.» con el admin recién creado | Revisa que marcaste **Auto Confirm User**, que corriste el `insert` del paso 3 con el mismo correo y que lo escribes igual que en **Authentication → Users**. |
 | Al agregar un emprendedor, Supabase responde `email_address_invalid` | El equipo usa su correo real; los emprendedores entran con su cédula y, como Supabase pide un correo por cuenta, cada uno lleva uno interno (`c<cédula>@laauroraescucha.com`) que nadie lee ni recibe mensajes. Si Supabase rechazara ese formato, avísale a quien mantiene el sitio: se cambia en una línea (`DOMINIO_CEDULA` en `jump/comunidad/js/cedula.js`). Eso no se pudo probar contra un Supabase real, solo contra el simulado. |

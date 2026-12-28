@@ -1,5 +1,5 @@
 // Configuración de Vercel del informe: el cron que lo publica solo y que no choque con los límites del plan Hobby
-// (como mucho 2 crons y cada uno una vez al día como máximo).
+// (hasta 100 crons por proyecto y cada uno una vez al día como máximo).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
@@ -14,9 +14,8 @@ test("el informe se publica solo: hay un cron diario para /api/informe-auto y ex
   assert.match(cron.schedule, /^\d{1,2} \d{1,2} \* \* \*$/, "una vez al día, a una hora fija");
 });
 
-test("sigue la limpieza diaria y no se pasa de los 2 crons del plan Hobby", () => {
+test("sigue la limpieza diaria y cada cron corre una vez al día (tope del plan Hobby)", () => {
   assert.ok(vercel.crons.some((c) => c.path === "/api/purge"));
-  assert.ok(vercel.crons.length <= 2);
   for (const c of vercel.crons) assert.match(c.schedule, /^\d{1,2} \d{1,2} \* \* \*$/, c.path);
 });
 
